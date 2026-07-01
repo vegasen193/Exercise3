@@ -5,10 +5,17 @@
 int main(){
     int Heads = 0, Tails = 0;
     int i;
-    srand(time(NULL));
+    char name[105];
+    
+    printf("Who are you?\n> ");
+    scanf("%s", name);
+    printf("Hello, %s!\n", name);
 
+    srand(time(NULL));
+    
     printf("Tossing a coin...\n");
-    for(i = 1;i <= 3;i++){
+    
+    for(i = 1; i <= 3; i++){
         if(rand() % 2 == 0){
             printf("Round %d: Heads\n", i);
             Heads++;
@@ -18,12 +25,17 @@ int main(){
             Tails++;
         }
     }
-    printf("Heads: %d, Tails: %d\n", Heads, Tails);
+
     
+    printf("Heads: %d, Tails: %d\n", Heads, Tails);
+
     if (Heads > Tails) {
-        printf("You won\n");
+        printf("%s won!\n", name);
     } 
     else {
-        printf("You lost\n");
+        printf("%s lost!\n", name);
     }
+    
+    
+    return 0;
 }
